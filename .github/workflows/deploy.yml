@@ -1,0 +1,49 @@
+name: Deploy Project to Hosting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Build & Deploy via FTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          protocol: ftp
+          local-dir: ./
+          server-dir: /project/it-memo/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.agents
+            **/.agents/**
+            **/.claude
+            **/.claude/**
+            **/.codex
+            **/.codex/**
+            **/node_modules/**
+            **/vendor/**
+            **/.env
+            **/storage/logs/**
+            **/storage/framework/cache/**
+            **/storage/framework/sessions/**
+            **/storage/framework/views/**
+            .github/**
+
+      - name: Run Post-Deploy Commands
+        run: |
+          curl -f \
+            -H "X-Deploy-Token: ${{ secrets.ARTISAN_TOKEN }}" \
+            "https://it-memo.drshield-app.com/artisan-runner.php"
