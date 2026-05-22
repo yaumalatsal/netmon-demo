@@ -3,13 +3,10 @@ import { Form, Head } from '@inertiajs/vue3';
 import { LogIn } from 'lucide-vue-next';
 import InputError from '@/Components/InputError.vue';
 import PasswordInput from '@/Components/PasswordInput.vue';
-import TextLink from '@/Components/TextLink.vue';
 import { Button } from '@/Components/ui/button';
 import { Input } from '@/Components/ui/input';
 import { Label } from '@/Components/ui/label';
-import { register as registerView } from '@/routes';
 import { store as loginStore } from '@/routes/login';
-import { request as forgotPasswordRequest } from '@/routes/password';
 
 type Props = {
     canResetPassword: boolean;
@@ -67,12 +64,6 @@ defineProps<Props>();
             <div class="space-y-2">
                 <div class="flex items-center justify-between gap-3">
                     <Label for="password">Password</Label>
-                    <TextLink
-                        v-if="canResetPassword"
-                        :href="forgotPasswordRequest()"
-                        class="text-xs"
-                        >Lupa password?</TextLink
-                    >
                 </div>
                 <PasswordInput
                     id="password"
@@ -98,10 +89,5 @@ defineProps<Props>();
                 Masuk
             </Button>
         </Form>
-
-        <p class="text-center text-sm text-slate-500 dark:text-slate-400">
-            Belum punya akun?
-            <TextLink :href="registerView()">Daftar</TextLink>
-        </p>
     </div>
 </template>

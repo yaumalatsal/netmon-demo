@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
 import {
     CircleCheck,
     Layers3,
@@ -7,7 +6,6 @@ import {
     ShieldCheck,
 } from 'lucide-vue-next';
 import AppLogo from '@/Components/AppLogo.vue';
-import { login, register } from '@/routes';
 </script>
 
 <template>
@@ -107,20 +105,6 @@ import { login, register } from '@/routes';
                     class="w-full max-w-md rounded-[2rem] border border-white/60 bg-white/90 p-6 shadow-[0_24px_80px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-950/85"
                 >
                     <slot />
-                    <div
-                        class="mt-8 flex items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400"
-                    >
-                        <Link
-                            :href="login()"
-                            class="hover:text-slate-900 dark:hover:text-white"
-                            >Masuk</Link
-                        >
-                        <Link
-                            :href="register()"
-                            class="hover:text-slate-900 dark:hover:text-white"
-                            >Daftar</Link
-                        >
-                    </div>
                 </div>
             </section>
         </div>
