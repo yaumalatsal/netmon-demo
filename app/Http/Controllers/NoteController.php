@@ -50,7 +50,7 @@ class NoteController extends Controller
         }
 
         return Inertia::render('Notes/Index', [
-            'notes' => $query->paginate(2)->withQueryString(),
+            'notes' => $query->paginate(20)->withQueryString(),
             'tags' => Tag::orderBy('name')->get(),
             'filters' => [
                 'search' => $search !== '' ? $search : null,
