@@ -65,6 +65,13 @@ type NoteItem = {
 type Props = {
     notes: {
         data: NoteItem[];
+        current_page: number;
+        last_page: number;
+        links: {
+            url: string | null;
+            label: string;
+            active: boolean;
+        }[];
     };
     tags: TagItem[];
     filters: {
@@ -76,6 +83,8 @@ type Props = {
 
 const props = defineProps<Props>();
 const page = usePage<{ auth: { user: { id: number } } }>();
+
+console.log('Received props:', props);
 
 const currentUserId = computed(() => page.props.auth.user.id);
 const selectedFilterTagIds = computed(
@@ -643,7 +652,6 @@ const formatNoteDate = (date: string) =>
                     </div>
                 </details>
             </div>
-
             <Card
                 v-else
                 class="border-dashed border-slate-300 bg-white/80 shadow-none dark:border-white/10 dark:bg-white/5"
@@ -659,12 +667,36 @@ const formatNoteDate = (date: string) =>
                             Belum ada catatan
                         </p>
                         <p class="text-sm text-slate-500 dark:text-slate-400">
-                            Gunakan form di kiri untuk mulai menambahkan catatan
+                            Gunakan form untuk mulai menambahkan catatan
                             pertama.
                         </p>
                     </div>
                 </CardContent>
             </Card>
+            <div
+                v-if="notes.last_page > 1"
+                class="flex items-center justify-center gap-1"
+            >
+                <template v-for="link in notes.links" :key="link.label">
+                    <Link
+                        v-if="link.url"
+                        :href="link.url"
+                        preserve-scroll
+                        class="inline-flex h-9 min-w-9 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 transition hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+                        :class="{
+                            'border-slate-950 hover:bg-slate-200 dark:border-white dark:bg-white dark:text-slate-950':
+                                link.active,
+                        }"
+                    >
+                        <span v-html="link.label" />
+                    </Link>
+                    <span
+                        v-else
+                        class="inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-3 text-sm text-slate-400"
+                        v-html="link.label"
+                    />
+                </template>
+            </div>
         </div>
         <!-- </section> -->
     </div>
