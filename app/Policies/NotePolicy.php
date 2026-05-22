@@ -9,11 +9,11 @@ class NotePolicy
 {
     public function update(User $user, Note $note): bool
     {
-        return $user->id === $note->user_id;
+        return $user->id == $note->user_id;
     }
 
     public function delete(User $user, Note $note): bool
     {
-        return $user->id === $note->user_id || $user->isAdmin();
+        return $user->id == $note->user_id || $user->isAdmin();
     }
 }
