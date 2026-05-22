@@ -18,7 +18,7 @@ class TagController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'  => 'required|string|max:50|unique:tags,name',
+            'name' => 'required|string|max:50|unique:tags,name',
             'color' => 'required|string|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
 
@@ -30,7 +30,7 @@ class TagController extends Controller
     public function update(Request $request, Tag $tag)
     {
         $validated = $request->validate([
-            'name'  => 'required|string|max:50|unique:tags,name,' . $tag->id,
+            'name' => 'required|string|max:50|unique:tags,name,'.$tag->id,
             'color' => 'required|string|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
 
@@ -42,6 +42,7 @@ class TagController extends Controller
     public function destroy(Tag $tag)
     {
         $tag->delete();
+
         return redirect()->back()->with('success', 'Tag berhasil dihapus.');
     }
 }

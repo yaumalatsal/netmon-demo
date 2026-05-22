@@ -7,7 +7,7 @@ use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn() => redirect()->route('notes.index'));
+    Route::get('/', fn () => redirect()->route('notes.index'));
 
     // Notes
     Route::get('/notes', [NoteController::class, 'index'])->name('notes.index');

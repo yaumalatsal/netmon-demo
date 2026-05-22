@@ -15,10 +15,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name'     => 'Febrian Daffa',
-            'email'    => 'febriandaffa123@gmail.com',
+            'name' => 'Febrian Daffa',
+            'email' => 'febriandaffa123@gmail.com',
             'password' => Hash::make('280204'),
-            'role'     => 'admin',
+            'role' => 'admin',
         ]);
     }
 }

@@ -15,9 +15,10 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!auth()->user()?->isAdmin()) {
+        if (! auth()->user()?->isAdmin()) {
             abort(403, 'Hanya admin yang bisa akses halaman ini.');
         }
+
         return $next($request);
     }
 }

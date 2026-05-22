@@ -18,7 +18,7 @@ it('allows only the creator to update notes', function (): void {
         'user_id' => $creator->id,
     ]);
 
-    $policy = new NotePolicy();
+    $policy = new NotePolicy;
 
     expect($policy->update($creator, $note))->toBeTrue();
     expect($policy->update($otherUser, $note))->toBeFalse();

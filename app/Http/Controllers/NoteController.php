@@ -51,7 +51,7 @@ class NoteController extends Controller
 
         return Inertia::render('Notes/Index', [
             'notes' => $query->paginate(2)->withQueryString(),
-            'tags'  => Tag::orderBy('name')->get(),
+            'tags' => Tag::orderBy('name')->get(),
             'filters' => [
                 'search' => $search !== '' ? $search : null,
                 'tags' => $selectedTagIds->all(),
@@ -69,23 +69,23 @@ class NoteController extends Controller
         }
 
         $validated = $request->validate([
-            'title'      => 'required|string|max:255',
-            'content'    => 'nullable|string',
+            'title' => 'required|string|max:255',
+            'content' => 'nullable|string',
             'visibility' => 'in:public,private',
-            'tag_ids'    => 'array',
-            'tag_ids.*'  => 'exists:tags,id',
-            'files'      => 'array|max:10',
-            'files.*'    => 'file|max:10240|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx',
+            'tag_ids' => 'array',
+            'tag_ids.*' => 'exists:tags,id',
+            'files' => 'array|max:10',
+            'files.*' => 'file|max:10240|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx',
         ]);
 
         $note = Note::create([
-            'title'      => $validated['title'],
-            'content'    => $validated['content'] ?? '',
+            'title' => $validated['title'],
+            'content' => $validated['content'] ?? '',
             'visibility' => $validated['visibility'] ?? 'public',
-            'user_id'    => $user->id,
+            'user_id' => $user->id,
         ]);
 
-        if (!empty($validated['tag_ids'])) {
+        if (! empty($validated['tag_ids'])) {
             $note->tags()->sync($validated['tag_ids']);
         }
 
@@ -93,10 +93,10 @@ class NoteController extends Controller
             foreach ($request->file('files') as $file) {
                 $path = $file->store('attachments', 'public');
                 $note->attachments()->create([
-                    'filename'  => $file->getClientOriginalName(),
-                    'path'      => $path,
+                    'filename' => $file->getClientOriginalName(),
+                    'path' => $path,
                     'mime_type' => $file->getMimeType(),
-                    'size'      => $file->getSize(),
+                    'size' => $file->getSize(),
                 ]);
             }
         }
@@ -109,18 +109,18 @@ class NoteController extends Controller
         Gate::authorize('update', $note);
 
         $validated = $request->validate([
-            'title'      => 'required|string|max:255',
-            'content'    => 'nullable|string',
+            'title' => 'required|string|max:255',
+            'content' => 'nullable|string',
             'visibility' => 'in:public,private',
-            'tag_ids'    => 'array',
-            'tag_ids.*'  => 'exists:tags,id',
-            'files'      => 'array|max:10',
-            'files.*'    => 'file|max:10240|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx',
+            'tag_ids' => 'array',
+            'tag_ids.*' => 'exists:tags,id',
+            'files' => 'array|max:10',
+            'files.*' => 'file|max:10240|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx',
         ]);
 
         $note->update([
-            'title'      => $validated['title'],
-            'content'    => $validated['content'] ?? '',
+            'title' => $validated['title'],
+            'content' => $validated['content'] ?? '',
             'visibility' => $validated['visibility'] ?? 'public',
         ]);
 
@@ -130,10 +130,10 @@ class NoteController extends Controller
             foreach ($request->file('files') as $file) {
                 $path = $file->store('attachments', 'public');
                 $note->attachments()->create([
-                    'filename'  => $file->getClientOriginalName(),
-                    'path'      => $path,
+                    'filename' => $file->getClientOriginalName(),
+                    'path' => $path,
                     'mime_type' => $file->getMimeType(),
-                    'size'      => $file->getSize(),
+                    'size' => $file->getSize(),
                 ]);
             }
         }

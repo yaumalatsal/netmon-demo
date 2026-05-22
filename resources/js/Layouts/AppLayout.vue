@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import AppContent from '@/Components/AppContent.vue';
+import AppShell from '@/Components/AppShell.vue';
 import AppSidebar from '@/Components/AppSidebar.vue';
 import AppSidebarHeader from '@/Components/AppSidebarHeader.vue';
-import AppShell from '@/Components/AppShell.vue';
 import type { BreadcrumbItem } from '@/types';
 
 type Props = {

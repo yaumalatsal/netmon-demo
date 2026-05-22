@@ -1,15 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import {
-    BookOpen,
-    FolderGit2,
-    House,
-    Settings2,
-    Tags,
-    Users,
-} from 'lucide-vue-next';
+import { House, Tags, Users } from 'lucide-vue-next';
 import AppLogo from '@/Components/AppLogo.vue';
-import NavFooter from '@/Components/NavFooter.vue';
 import NavMain from '@/Components/NavMain.vue';
 import NavUser from '@/Components/NavUser.vue';
 import {
