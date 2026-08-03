@@ -1,6 +1,17 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { House, Tags, Users } from 'lucide-vue-next';
+import { Link, usePage } from '@inertiajs/vue3';
+import {
+    Activity,
+    CreditCard,
+    House,
+    Laptop,
+    LayoutDashboard,
+    Server,
+    Tags,
+    Users,
+    Wrench,
+} from 'lucide-vue-next';
+import { computed } from 'vue';
 import AppLogo from '@/Components/AppLogo.vue';
 import NavMain from '@/Components/NavMain.vue';
 import NavUser from '@/Components/NavUser.vue';
@@ -17,6 +28,9 @@ import { index as notesIndex } from '@/routes/notes';
 import { index as tagsIndex } from '@/routes/tags';
 import { index as usersIndex } from '@/routes/users';
 import type { NavItem } from '@/types';
+
+const page = usePage<{ auth: { user?: { role: string } } }>();
+const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
 
 const mainNavItems: NavItem[] = [
     {
@@ -35,6 +49,46 @@ const mainNavItems: NavItem[] = [
         icon: Users,
     },
 ];
+
+const inventoryNavItems = computed<NavItem[]>(() => {
+    const items: NavItem[] = [
+        {
+            title: 'Overview',
+            href: '/inventory',
+            icon: LayoutDashboard,
+        },
+        {
+            title: 'Devices & PCs',
+            href: '/devices',
+            icon: Laptop,
+        },
+        {
+            title: 'Servers',
+            href: '/servers',
+            icon: Server,
+        },
+        {
+            title: 'Tools & Software',
+            href: '/tools',
+            icon: Wrench,
+        },
+        {
+            title: 'Subscriptions',
+            href: '/subscriptions',
+            icon: CreditCard,
+        },
+    ];
+
+    if (isAdmin.value) {
+        items.push({
+            title: 'Audit Logs',
+            href: '/audit-log',
+            icon: Activity,
+        });
+    }
+
+    return items;
+});
 </script>
 
 <template>
@@ -51,8 +105,9 @@ const mainNavItems: NavItem[] = [
             </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>
-            <NavMain :items="mainNavItems" />
+        <SidebarContent class="space-y-4">
+            <NavMain label="Platform" :items="mainNavItems" />
+            <NavMain label="IT Inventory" :items="inventoryNavItems" />
         </SidebarContent>
 
         <SidebarFooter>

@@ -32,6 +32,11 @@ class User extends Authenticatable
         return $this->hasMany(Tag::class, 'user_id');
     }
 
+    public function auditLogs()
+    {
+        return $this->hasMany(AuditLog::class);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
